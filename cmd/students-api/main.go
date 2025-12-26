@@ -11,18 +11,20 @@ import (
 	"time"
 
 	"github.com/theabgarg/students-api/internal/config"
+	"github.com/theabgarg/students-api/internal/http/handlers/student"
 )
 
 func main() {
 	// load config
 	cfg := config.MustLoad()
+	
 	// database setup
+
 	// setup router
 	router := http.NewServeMux()
 
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("welcome to students api"))
-	})
+	router.HandleFunc("POST /api/students", student.New())
+	
 	// setup server
 
 	server := http.Server{
